@@ -2,6 +2,7 @@ import './App.css'
 import { useEffect, useState } from 'react'
 import axios from 'axios';
 import Container from './pages/Container';
+import Card from './pages/Card';
 
 function App() {
 
@@ -65,22 +66,35 @@ function App() {
   }, [token])
 
   return (
-    <>
-
-      <p>{token}</p>
-
-      <pre>{JSON.stringify(playlist[0], null, 2)}</pre>
-      <ul>
-        {
-          playlist.map((item, index) => {
-            return (
-              <li key={index}>{item.item.name}</li>
-            )
-          })
-        }
-      </ul>
-    </>
+    <main className="min-h-screen bg-indigo-950 px-6 py-8 text-white">
+      <section className="mx-auto w-full max-w-5xl">
+        {playlist.map((item: any, index: number) => (
+          <Card key={index} name={item.item.name} />
+        ))}
+      </section>
+    </main>
   )
 }
+
+        {/* <Container>
+          <h1 className="mb-6 text-center text-3xl font-bold">Spotify Dashboard</h1>
+          {playlist.map((item: any, index: number) => {
+            return (
+            );
+          })}
+        </Container> */}
+
+      // <p>{token}</p>
+
+      // <pre>{JSON.stringify(playlist[0], null, 2)}</pre>
+      // <ul>
+      //   {
+      //     playlist.map((item, index) => {
+      //       return (
+      //         <li key={index}>{item.item.name}</li>
+      //       )
+      //     })
+      //   }
+      // </ul>
 
 export default App
