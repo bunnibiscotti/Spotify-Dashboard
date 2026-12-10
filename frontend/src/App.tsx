@@ -67,6 +67,12 @@ function App() {
 
   return (
     <main className="min-h-screen bg-indigo-950 px-6 py-8 text-white">
+      <h1 className="mb-6 text-center text-3xl font-bold">Spotify Dashboard</h1>
+      <div className="bg-black px-4 py-2 text-xs text-gray-400 flex justify-around">
+        <p>TITLE</p>
+        <p>ALBUM</p>
+        <p>TIME</p>
+      </div>
       <section className="mx-auto w-full max-w-5xl">
         {playlist.map((item: any, index: number) => (
           <Card key={index} name={item.item.name} />
