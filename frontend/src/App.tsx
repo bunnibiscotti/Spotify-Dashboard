@@ -77,9 +77,12 @@ function App() {
 
         {playlist.map((item: any, index: number) => (
           <Card 
-                key={index} 
-                name={item.item.name}
-                image={item.item.album.images[2]?.url}
+                key={ index } 
+                name={ item.item.name }
+                artist={ item.item.artists?.[0]?.name }
+                album={ item.item.album.name }
+                image={ item.item.album.images[2]?.url }
+                altImage={`${item.item.name} Album Image`}
                 />
         ))}
       </section>
