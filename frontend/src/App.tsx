@@ -8,16 +8,10 @@ function App() {
   const [token, setToken] = useState('');
   const [playlist, setPlaylist] = useState<any[]>([]);
   const [search, setSearch] = useState<string>('');
-  // const [spotify, setSpotify] = useState([]);
 
   const CLIENT_ID = import.meta.env.VITE_CLIENT_ID;
   const CLIENT_SECRET = import.meta.env.VITE_CLIENT_SECRET;
   const PLAYLIST_ID: string | undefined = `0vvXsWCC9xrXsKd4FyS8kM`;
-
-
-  console.log(CLIENT_ID)
-  console.log(CLIENT_SECRET)
-  console.log(search)
 
   useEffect(() => {
     const getApi = async () => {
@@ -109,7 +103,7 @@ function App() {
                 />
         ))}
       </section>
-          <pre>{JSON.stringify(playlist[0], null, 2)}</pre>
+          {/* <pre>{JSON.stringify(playlist[0], null, 2)}</pre> */}
     </main>
   )
 }
