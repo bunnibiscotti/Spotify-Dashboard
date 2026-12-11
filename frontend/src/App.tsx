@@ -7,6 +7,7 @@ function App() {
 
   const [token, setToken] = useState('');
   const [playlist, setPlaylist] = useState<any[]>([]);
+  const [search, setSearch] = useState<string>('');
   // const [spotify, setSpotify] = useState([]);
 
   const CLIENT_ID = import.meta.env.VITE_CLIENT_ID;
@@ -16,6 +17,7 @@ function App() {
 
   console.log(CLIENT_ID)
   console.log(CLIENT_SECRET)
+  console.log(search)
 
   useEffect(() => {
     const getApi = async () => {
@@ -82,6 +84,9 @@ function App() {
           type="text" 
           name="filtered" 
           placeholder='Search for Song in Playist:'
+          onChange={ (e) => {
+            return setSearch(e.target.value);
+          }}
         />
 
         <div className="bg-black px-4 py-2 text-xs text-gray-400 flex justify-around text-center">
@@ -90,7 +95,9 @@ function App() {
           <p className="flex-1">TIME</p>
         </div>
 
-        {playlist.map((item: any, index: number) => (
+        {playlist.filter((item) => {
+          return search.toLowerCase() === '' ? item : item.item.name.toLowerCase().includes(search.toLowerCase())
+        }).map((item: any, index: number) => (
           <Card 
                 key={ index } 
                 name={ item.item.name }
