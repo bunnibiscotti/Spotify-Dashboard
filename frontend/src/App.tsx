@@ -64,6 +64,13 @@ function App() {
     getPlaylist();
   }, [token])
 
+  const timeConvert = (ms: number) => {
+    const totalSeconds = Math.floor(ms / 1000);
+    const minutes = Math.floor(totalSeconds / 60)
+    const seconds = totalSeconds % 60
+    return `${minutes}:${seconds}`
+  }
+
 
   return (
     <main className="min-h-screen bg-indigo-950 px-6 py-8 text-white">
@@ -81,6 +88,7 @@ function App() {
                 name={ item.item.name }
                 artist={ item.item.artists?.[0]?.name }
                 album={ item.item.album.name }
+                time={ timeConvert(item.item.duration_ms) }
                 image={ item.item.album.images[2]?.url }
                 altImage={`${item.item.name} Album Image`}
                 />
